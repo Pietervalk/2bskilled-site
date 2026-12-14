@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+---
+<Base title="Contact en offerte" description="Vertel ons wat er speelt. Vraag een offerte aan voor je team, bestel op factuur of laat een e-learning op maat maken. We reageren binnen één werkdag.">
+  <section class="band beige">
+    <div class="in two" style="align-items:start">
+      <div>
+        <span class="kick">Contact en bestellen op factuur</span>
+        <h1>Vertel ons wat er speelt</h1>
+        <p>Bestellen voor een groep, maatwerk nodig of eerst even sparren? Laat het ons weten. We nemen binnen één werkdag contact met je op.</p>
+        <div class="contact">
+          <div><span class="hex c1" aria-hidden="true"></span><span><b>Bel ons</b><br /><a href={`tel:${site.telefoonIntl}`}>{site.telefoon}</a></span></div>
+          <div><span class="hex c2" aria-hidden="true"></span><span><b>Kom langs</b><br />{site.straat}, {site.postcode} {site.plaats}</span></div>
+          <div><span class="hex c3" aria-hidden="true"></span><span><b>Mail ons</b><br /><a href={`mailto:${site.email}`}>{site.email}</a></span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <form id="contact" novalidate>
+          <div class="f2">
+            <label>Je naam<input name="naam" id="naam" required autocomplete="name" /></label>
+            <label>Organisatie<input name="organisatie" id="organisatie" required autocomplete="organization" /></label>
+          </div>
+          <div class="f2">
+            <label>E-mailadres<input name="email" id="email" type="email" required autocomplete="email" /></label>
+            <label>Telefoon<input name="telefoon" id="telefoon" type="tel" autocomplete="tel" /></label>
+          </div>
+          <div class="f2">
+            <label>Waar kunnen we je mee helpen?
+              <select name="type" id="type">
+                <option>Offerte voor een team</option>
+                <option>Bestellen op factuur</option>
+                <option>Maatwerk e-learning</option>
+                <option>Kennismaking</option>
+              </select>
+            </label>
+            <label>Aantal medewerkers
+              <select name="aantal" id="aantal"><option>1 – 9</option><option>10 – 49</option><option>50 – 249</option><option>250+</option></select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Ik ben geïnteresseerd in</legend>
+            <div class="checks">
+              {oplossingen.map((o) => <label><input type="checkbox" name="interesse" value={o.id} id={`int-${o.id}`} /> {o.data.titel}</label>)}
+            </div>
+          </fieldset>
+          <label>Vertel er iets meer over<textarea name="bericht" id="bericht" placeholder="Wat speelt er, en wat wil je bereiken?"></textarea></label>
+          <label class="hp" aria-hidden="true">Laat dit veld leeg<input name="website" tabindex="-1" autocomplete="off" /></label>
+          <label class="cb"><input type="checkbox" name="akkoord" id="akkoord" required /> <span>Ik ga akkoord met de <a href="/privacyverklaring">privacyverklaring</a>.</span></label>
+          <p class="note err" id="contact-err" role="alert" hidden></p>
+          <button class="pri" type="submit">Verstuur je aanvraag</button>
+        </form>
+        <div id="contact-ok" hidden>
+          <h2>Dank je wel! We hebben je aanvraag</h2>
+          <p>We nemen binnen één werkdag contact met je op.</p>
+          <a class="btn sec" href="/">Terug naar home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; gap: 12px; margin-top: 20px; }
+  .contact > div { display: flex; gap: 14px; align-items: center; }
+  .contact .hex { width: 54px; height: 48px; flex: none; background: var(--navy); }
+  .contact .c2 { background: var(--amber); }
+  .contact .c3 { background: var(--green); }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact')!;
+  const err = document.querySelector<HTMLElement>('#contact-err')!;
+  // Onderwerp vooraf aanvinken via ?onderwerp=<oplossing>
+  const pre = new URLSearchParams(location.search).get('onderwerp');
+  if (pre) form.querySelectorAll<HTMLInputElement>('input[name=interesse]').forEach((c) => (c.checked = c.value === pre));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    if (!form.checkValidity()) {
+      err.textContent = 'Vul je naam, organisatie en een geldig e-mailadres in en vink de privacyverklaring aan.';
+      err.hidden = false;
+      return;
+    }
+    const fd = new FormData(form);
+    const body = { ...Object.fromEntries(fd), interesse: fd.getAll('interesse') };
+    const btn = form.querySelector('button')!;
+    btn.disabled = true;
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error(await r.text());
+      form.hidden = true;
+      document.querySelector<HTMLElement>('#contact-ok')!.hidden = false;
+    } catch {
+      err.textContent = 'Versturen lukte niet. Probeer het nog eens of mail ons direct.';
+      err.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

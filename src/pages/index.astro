@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Finder from '../components/Finder.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const trainingen = await getCollection('trainingen', (t) => t.data.actief);
+const cases = oplossingen.filter((o) => o.data.klantcase);
+---
+<Base
+  title="2bSkilled | Digitale leeroplossingen voor AI, veiligheid en HR"
+  description="2bSkilled helpt organisaties en medewerkers bij te blijven met eenvoudige digitale leeroplossingen voor AI, veiligheid, compliance en HR."
+>
+  <section class="hero">
+    <div class="in">
+      <div>
+        <span class="kick">Jouw kennispartner voor blijvende ontwikkeling</span>
+        <h1>Bijblijven is makkelijker als leren eenvoudig is</h1>
+        <p>Nieuwe regels, nieuwe tools, nieuwe collega's. Wij helpen jou en je medewerkers om bij te blijven, nu en in de toekomst, met kennis die je meteen toepast. Zonder vakjargon, wel met aandacht.</p>
+        <div class="row">
+          <a class="btn pri" href="/contact">Vertel ons wat er speelt</a>
+          <a class="btn sec" href="/trainingen">Direct een training bestellen</a>
+        </div>
+      </div>
+      <Finder oplossingen={oplossingen} trainingen={trainingen} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <h2>Begin bij je uitdaging, niet bij een cursus</h2>
+      <p>Elke oplossing combineert e-learning, toolboxen en persoonlijke begeleiding tot een aanpak die past bij jouw mensen.</p>
+      <div class="grid" style="margin-top:24px">
+        {oplossingen.map((o, i) => (
+          <div class="card">
+            <div class:list={['ico', 'hex', { am: i % 2 === 1 }]}><Icon name={o.data.icoon} /></div>
+            <span class="tag">{o.data.trigger}</span>
+            <h3>{o.data.doel}</h3>
+            <p>{o.data.samenvatting}</p>
+            <a class="more" href={`/oplossingen/${o.id}`}>{o.data.titel}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="waarom">
+    <div class="in">
+      <h2>Waarom 2bSkilled?</h2>
+      <p>{site.visie}</p>
+      <div class="values">
+        {site.waarden.map((v) => (
+          <div class="val"><span class="hex" aria-hidden="true">{v.letter}</span><div><b>{v.titel}</b><span>{v.tekst}</span></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band mint">
+    <div class="in">
+      <h2>Zo werken we samen</h2>
+      <div class="steps">
+        <div class="step"><b>Luisteren</b><p>Wat speelt er, bij welke functies, en wat wil je bereiken?</p></div>
+        <div class="step"><b>Samenstellen</b><p>Standaard e-learning, toolbox of maatwerk in je eigen huisstijl.</p></div>
+        <div class="step"><b>Borgen</b><p>Herhaling, voortgang en certificaten overzichtelijk op één plek.</p></div>
+      </div>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="band beige" id="klantcases">
+      <div class="in">
+        <div class="row" style="justify-content:space-between;margin-bottom:18px">
+          <h2 style="margin:0">Zo hielpen we anderen</h2>
+          <a class="btn sec" href="/contact">Ook zo'n traject?</a>
+        </div>
+        <div class="grid">
+          {cases.map((o) => (
+            <div class="card">
+              <span class="tag">{o.data.titel}</span>
+              <h3>{o.data.klantcase!.titel}</h3>
+              <p>{o.data.klantcase!.tekst}</p>
+              <a class="more" href={`/oplossingen/${o.id}`}>Lees de aanpak</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

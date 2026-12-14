@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { euro } from '../data/site';
+interface Props { training: CollectionEntry<'trainingen'>; oplossingTitel?: string }
+const { training, oplossingTitel } = Astro.props;
+const t = training.data;
+---
+<article class="prod" data-oplossing={t.oplossing.id}>
+  {oplossingTitel && <span class="tag">{oplossingTitel}</span>}
+  <h3><a href={`/trainingen/${training.id}`}>{t.titel}</a></h3>
+  <p class="note" style="font-size:14px;margin:0">{t.korteOmschrijving}</p>
+  <div class="meta">{t.kenmerken.map((k) => <span>{k}</span>)}</div>
+  <div class="price">
+    {t.prijs ? <>{euro(t.prijs)} <small>excl. btw</small></> : <small style="font-size:15px">Prijs op aanvraag</small>}
+  </div>
+  <div class="row">
+    {t.prijs && (
+      <button class="pri" type="button" data-add={training.id} data-title={t.titel} data-price={t.prijs}>In winkelwagen</button>
+    )}
+    <a class="btn sec" href={`/contact?onderwerp=${t.oplossing.id}`}>Offerte</a>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const titels = Object.fromEntries(oplossingen.map((o) => [o.id, o.data.titel]));
+const trainingen = (await getCollection('trainingen', (t) => t.data.actief)).sort(
+  (a, b) => oplossingen.findIndex((o) => o.id === a.data.oplossing.id) - oplossingen.findIndex((o) => o.id === b.data.oplossing.id),
+);
+---
+<Base title="Losse trainingen direct bestellen" description="Bestel online e-learnings over AI, veiligheid, VCA, BHV, arbo, ISO, AVG en HR. Direct toegang voor je deelnemers.">
+  <section class="hero single" style="padding-block:clamp(28px,4vw,52px)">
+    <div class="in">
+      <div>
+        <span class="kick">Webshop</span>
+        <h1>Losse trainingen direct bestellen</h1>
+        <p>Kies een training, betaal met iDEAL of creditcard, en je deelnemers kunnen meteen aan de slag.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="in">
+      <div class="chips" role="group" aria-label="Filter op uitdaging" style="margin-bottom:18px" data-filters>
+        <button type="button" class="chip" data-filter="" aria-pressed="true">Alles</button>
+        {oplossingen.map((o) => <button type="button" class="chip" data-filter={o.id} aria-pressed="false">{o.data.titel}</button>)}
+      </div>
+      <div class="grid" data-products>
+        {trainingen.map((t) => <ProductCard training={t} oplossingTitel={titels[t.data.oplossing.id]} />)}
+      </div>
+      <p class="note" style="margin-top:12px">Prijzen excl. btw.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filters]');
+  bar?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-filter]');
+    if (!b) return;
+    const f = b.dataset.filter ?? '';
+    bar.querySelectorAll('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    document.querySelectorAll<HTMLElement>('[data-products] [data-oplossing]').forEach((p) => (p.hidden = !!f && p.dataset.oplossing !== f));
+  });
+</script>

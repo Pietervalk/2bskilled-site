@@ -1,0 +1,55 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { euro, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const trainingen = await getCollection('trainingen', (t) => t.data.actief);
+  return trainingen.map((t) => ({ params: { slug: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: CollectionEntry<'trainingen'> };
+const d = t.data;
+const oplossing = await getEntry(d.oplossing);
+const { Content } = await render(t);
+
+const course: Record<string, unknown> = {
+  '@type': 'Course',
+  name: d.titel,
+  description: d.seoOmschrijving,
+  url: `${site.url}/trainingen/${t.id}`,
+  inLanguage: d.taal,
+  provider: { '@id': `${site.url}/#organization` },
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', ...(d.duurMinuten ? { courseWorkload: `PT${d.duurMinuten}M` } : {}) },
+};
+if (d.prijs) {
+  course.offers = { '@type': 'Offer', price: d.prijs.toFixed(2), priceCurrency: 'EUR', category: 'Paid', availability: 'https://schema.org/InStock', url: `${site.url}/trainingen/${t.id}` };
+}
+---
+<Base title={d.titel} description={d.seoOmschrijving} schema={[course]}>
+  <section class="hero single">
+    <div class="in">
+      <div>
+        <nav class="crumb" aria-label="Kruimelpad">
+          <a href="/">Uitdagingen</a> › {oplossing && <><a href={`/oplossingen/${oplossing.id}`}>{oplossing.data.titel}</a> › </>}{d.titel}
+        </nav>
+        <span class="kick">Training</span>
+        <h1>{d.titel}</h1>
+        <p>{d.korteOmschrijving}</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="in two" style="align-items:start">
+      <div class="prose"><Content /></div>
+      <aside class="panel">
+        <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px">{d.kenmerken.map((k) => <span class="chip">{k}</span>)}</div>
+        <div class="price">{d.prijs ? <>{euro(d.prijs)} <small>excl. btw per deelnemer</small></> : <small style="font-size:15px">Prijs op aanvraag</small>}</div>
+        <div class="row" style="margin-top:12px">
+          {d.prijs && <button class="pri" type="button" data-add={t.id} data-title={d.titel} data-price={d.prijs}>In winkelwagen</button>}
+          <a class="btn sec" href={`/contact?onderwerp=${d.oplossing.id}`}>Offerte voor een team</a>
+        </div>
+        {oplossing && <p class="note" style="margin-top:14px">Onderdeel van de oplossing <a href={`/oplossingen/${oplossing.id}`}>{oplossing.data.titel}</a>.</p>}
+      </aside>
+    </div>
+  </section>
+</Base>

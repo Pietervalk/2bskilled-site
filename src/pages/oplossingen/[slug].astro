@@ -1,0 +1,105 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const oplossingen = await getCollection('oplossingen');
+  return oplossingen.map((o) => ({ params: { slug: o.id }, props: { o } }));
+}
+const { o } = Astro.props as { o: CollectionEntry<'oplossingen'> };
+const d = o.data;
+const trainingen = await getCollection('trainingen', (t) => t.data.actief && t.data.oplossing.id === o.id);
+const { Content } = await render(o);
+
+const schema: Record<string, unknown>[] = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Uitdagingen', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: d.titel, item: `${site.url}/oplossingen/${o.id}` },
+    ],
+  },
+  {
+    '@type': 'Service',
+    name: d.titel,
+    description: d.seoOmschrijving,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: 'NL',
+  },
+];
+if (d.faq.length) {
+  schema.push({
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.vraag, acceptedAnswer: { '@type': 'Answer', text: f.antwoord } })),
+  });
+}
+---
+<Base title={d.seoTitel ?? d.titel} description={d.seoOmschrijving} schema={schema}>
+  <section class="hero single">
+    <div class="in">
+      <div>
+        <nav class="crumb" aria-label="Kruimelpad"><a href="/">Uitdagingen</a> › {d.titel}</nav>
+        <span class="kick">Oplossing · {d.titel}</span>
+        <h1>{d.doel}</h1>
+        <p>{d.samenvatting}</p>
+        <div class="row">
+          {trainingen.length > 0 && <a class="btn pri" href="#trainingen">Bekijk de trainingen</a>}
+          <a class="btn sec" href={`/contact?onderwerp=${o.id}`}>Aanpak voor ons team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {d.signalen.length > 0 && (
+    <section class="band">
+      <div class="in two">
+        <div><h2>Herken je dit?</h2><p>Dan is het een goed moment om dit structureel te regelen.</p></div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+          {d.signalen.map((s) => <div class="card"><h3 style="font-size:16px;margin:0">{s}</h3></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band mint">
+    <div class="in">
+      <h2>Zo pakken we het samen aan</h2>
+      <div class="prose"><Content /></div>
+      {d.stappen.length > 0 && (
+        <div class="steps">{d.stappen.map((s) => <div class="step"><b>{s.titel}</b><p>{s.tekst}</p></div>)}</div>
+      )}
+    </div>
+  </section>
+
+  {trainingen.length > 0 && (
+    <section class="band" id="trainingen">
+      <div class="in">
+        <h2>Trainingen binnen deze oplossing</h2>
+        <p>Bestel losse licenties direct online. Met {site.maxDeelnemersOnline} of meer collega's? Dan maken we graag een voorstel op maat.</p>
+        <div class="grid" style="margin-top:20px">{trainingen.map((t) => <ProductCard training={t} />)}</div>
+        <p class="note" style="margin-top:12px">Prijzen excl. btw. Na betaling krijgt elke deelnemer automatisch een inlog voor de leeromgeving.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="band dark">
+    <div class="in two">
+      <div><h2>Een aanpak voor je hele team?</h2><p>We kijken per functie welke kennis nodig is en combineren training, beleid en toolboxen tot één traject.</p></div>
+      <div class="row">
+        <a class="btn pri" href={`/contact?onderwerp=${o.id}`}>Vraag een voorstel aan</a>
+        <a class="btn sec" href={`tel:${site.telefoonIntl}`}>Of bel {site.telefoon}</a>
+      </div>
+    </div>
+  </section>
+
+  {d.faq.length > 0 && (
+    <section class="band beige">
+      <div class="in" style="max-width:860px">
+        <h2>Veelgestelde vragen: {d.titel}</h2>
+        {d.faq.map((f) => <details><summary>{f.vraag}</summary><p>{f.antwoord}</p></details>)}
+      </div>
+    </section>
+  )}
+</Base>

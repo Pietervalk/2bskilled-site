@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.volgorde - b.data.volgorde).slice(0, 5);
+---
+<footer class="band">
+  <div class="in">
+    <div class="grid">
+      <div>
+        <span class="flogo"><img src="/logo.png" alt="2bSkilled" width="101" height="56" loading="lazy" /></span>
+        <p>{site.missie}</p>
+      </div>
+      <div>
+        <h2>Uitdagingen</h2>
+        {oplossingen.map((o) => <a href={`/oplossingen/${o.id}`}>{o.data.titel}</a>)}
+      </div>
+      <div>
+        <h2>2bSkilled</h2>
+        <a href="/trainingen">Alle trainingen</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacyverklaring">Privacyverklaring</a>
+        <a href="/algemene-voorwaarden">Algemene voorwaarden</a>
+      </div>
+      <div>
+        <h2>Gegevens</h2>
+        <address>
+          {site.straat}, {site.postcode} {site.plaats}<br />
+          <a href={`tel:${site.telefoonIntl}`}>{site.telefoon}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          KvK {site.kvk}
+        </address>
+      </div>
+    </div>
+    <p class="copy">© {new Date().getFullYear()} {site.bedrijf}</p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--navy); color: #cfd3e8; font-size: 14px; }
+  h2 { color: #fff; font-size: 15px; }
+  a { color: #cfd3e8; text-decoration: none; display: block; padding: 3px 0; }
+  a:hover { color: #fff; }
+  address { font-style: normal; }
+  .flogo { background: #fff; border-radius: 16px; padding: 8px 12px; display: inline-block; margin-bottom: 12px; }
+  .flogo img { height: 56px; width: auto; display: block; }
+  .copy { margin-top: 28px; font-size: 13px; color: #a9aecb; }
+</style>

@@ -1,0 +1,22 @@
+---
+import { site } from '../data/site';
+---
+<div class="drawer" data-cart-drawer hidden>
+  <div class="shade" data-cart-close></div>
+  <aside role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="cart-title" style="margin:0;font-size:24px">Je winkelwagen</h2>
+      <button type="button" class="sec" data-cart-close>Sluiten</button>
+    </div>
+    <div data-cart-lines></div>
+    <div data-cart-totals></div>
+    <a class="btn pri" href="/afrekenen" data-cart-checkout>Naar afrekenen</a>
+    <p class="note">Met {site.maxDeelnemersOnline} of meer collega's? <a href="/contact">Vraag een groepsprijs aan.</a></p>
+  </aside>
+</div>
+
+<style>
+  .drawer { position: fixed; inset: 0; z-index: 50; }
+  .shade { position: absolute; inset: 0; background: #2c3258aa; }
+  aside { position: absolute; right: 0; top: 0; bottom: 0; width: min(440px, 100%); background: var(--bg); padding: 24px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+</style>

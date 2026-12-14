@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Bedankt voor je bestelling" description="Je bestelling is ontvangen." noindex>
+  <section class="hero single">
+    <div class="in">
+      <div>
+        <span class="kick">Bestelling ontvangen</span>
+        <h1>Dank je wel voor je bestelling!</h1>
+        <p>Zodra je betaling binnen is, maken we automatisch de accounts aan in onze leeromgeving. Elke deelnemer krijgt een e-mail met een inloglink. Dat duurt meestal maar een paar minuten.</p>
+        <p>Geen mail ontvangen? Kijk even in de spammap of neem contact met ons op.</p>
+        <div class="row"><a class="btn pri" href="/">Terug naar home</a><a class="btn sec" href="/contact">Contact</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Winkelwagen legen na terugkeer van Mollie.
+  import { writeCart } from '../scripts/cart';
+  writeCart([]);
+</script>

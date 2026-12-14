@@ -1,0 +1,35 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Uitdagingen' },
+  { href: '/oplossingen/ai-op-de-werkvloer', label: 'AI op de werkvloer', hide: true },
+  { href: '/trainingen', label: 'Trainingen', hide: true },
+  { href: '/contact', label: 'Contact' },
+];
+const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header>
+  <div class="bar">
+    <a class="logo" href="/"><img src="/logo.png" alt="2bSkilled" width="97" height="54" /></a>
+    <nav aria-label="Hoofdmenu">
+      {links.map((l) => (
+        <a href={l.href} class:list={{ hide: l.hide }} aria-current={active(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <button class="cartbtn" type="button" data-cart-open aria-label="Winkelwagen openen">
+        Winkelwagen <b data-cart-count>0</b>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: 0 1px 0 #e6e1d6; }
+  .bar { display: flex; align-items: center; gap: 16px; padding: 8px max(5vw, 16px); flex-wrap: wrap; }
+  .logo img { height: 54px; width: auto; display: block; }
+  nav { display: flex; gap: 2px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  nav a { text-decoration: none; padding: 10px 12px; border-radius: 99px; font-weight: 700; font-size: 14px; color: var(--navy); }
+  nav a:hover, nav a[aria-current] { background: var(--mint); }
+  .cartbtn { font-size: 14px; padding: 8px 14px; background: var(--navy); color: #fff; }
+  .cartbtn b { background: var(--amber); color: var(--navy); border-radius: 99px; font-size: 12px; padding: 1px 7px; }
+  @media (max-width: 860px) { .hide { display: none; } }
+</style>

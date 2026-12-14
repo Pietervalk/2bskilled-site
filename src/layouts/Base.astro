@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import { organizationSchema, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra schema.org-objecten voor deze pagina (Course, FAQPage, BreadcrumbList, ...) */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  image?: string;
+}
+const { title, description, schema = [], noindex = false, image = '/logo.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes('2bSkilled') ? title : `${title} | 2bSkilled`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema,
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.naam, inLanguage: 'nl-NL', publisher: { '@id': `${site.url}/#organization` } },
+    ...schema,
+  ],
+};
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="2bSkilled" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Naar de inhoud</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <CartDrawer />
+    <script>
+      import '../scripts/cart';
+    </script>
+  </body>
+</html>

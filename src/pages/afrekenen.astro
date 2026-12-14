@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Afrekenen" description="Rond je bestelling af." noindex>
+  <section class="band beige">
+    <div class="in two" style="align-items:start">
+      <div class="panel">
+        <h1 style="font-size:32px">Afrekenen</h1>
+        <form id="checkout" novalidate>
+          <div class="f2">
+            <label>Bedrijfsnaam<input name="bedrijf" required autocomplete="organization" /></label>
+            <label>KvK-nummer (optioneel)<input name="kvk" inputmode="numeric" pattern="[0-9]{8}" /></label>
+          </div>
+          <div class="f2">
+            <label>Je naam<input name="naam" required autocomplete="name" /></label>
+            <label>Je e-mailadres<input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <label>E-mailadressen deelnemers (één per regel, maximaal {site.maxDeelnemersOnline})
+            <textarea name="deelnemers" placeholder="naam@bedrijf.nl" required></textarea>
+          </label>
+          <p class="note" style="margin:0">Elke deelnemer krijgt toegang tot alle trainingen in je winkelwagen. Het aantal licenties per training is gelijk aan het aantal deelnemers.</p>
+          <label class="cb"><input type="checkbox" name="akkoord" required /> <span>Ik ga akkoord met de <a href="/algemene-voorwaarden">algemene voorwaarden</a> en wil direct toegang, waardoor het herroepingsrecht vervalt.</span></label>
+          <p class="note err" id="co-err" role="alert" hidden></p>
+          <button class="pri" type="submit">Betalen</button>
+          <p class="note" style="margin:0">Je betaalt veilig via Mollie met iDEAL, creditcard of Bancontact.</p>
+        </form>
+      </div>
+      <div>
+        <h2>Je bestelling</h2>
+        <div id="co-lines"></div>
+        <div id="co-totals"></div>
+        <p class="note" id="co-hint"></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { readCart, renderTotals, fmt, type CartItem } from '../scripts/cart';
+  const form = document.querySelector<HTMLFormElement>('#checkout')!;
+  const err = document.querySelector<HTMLElement>('#co-err')!;
+  const ta = form.querySelector<HTMLTextAreaElement>('textarea[name=deelnemers]')!;
+  const emails = () => ta.value.split(/[\s,;]+/).map((s) => s.trim()).filter(Boolean);
+
+  function summary() {
+    const n = Math.max(1, emails().length);
+    const items: CartItem[] = readCart().map((i) => ({ ...i, qty: n }));
+    document.querySelector('#co-lines')!.replaceChildren(
+      ...items.map((i) => {
+        const d = document.createElement('div');
+        d.className = 'line';
+        d.append(Object.assign(document.createElement('span'), { textContent: i.title }), Object.assign(document.createElement('span'), { textContent: `${n}×` }), Object.assign(document.createElement('span'), { textContent: fmt(i.price * n) }));
+        return d;
+      }),
+    );
+    renderTotals(document.querySelector('#co-totals')!, items);
+    document.querySelector('#co-hint')!.textContent = items.length ? '' : 'Je winkelwagen is leeg.';
+  }
+  ta.addEventListener('input', summary);
+  document.addEventListener('cart:change', summary);
+  summary();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const cart = readCart();
+    const list = emails();
+    const bad = list.filter((m) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m));
+    let msg = '';
+    if (!cart.length) msg = 'Je winkelwagen is leeg.';
+    else if (!form.checkValidity()) msg = 'Vul alle verplichte velden in en vink de voorwaarden aan.';
+    else if (bad.length) msg = `Deze e-mailadressen kloppen niet: ${bad.join(', ')}`;
+    else if (list.length > 10) msg = 'Meer dan 10 deelnemers? Vraag een offerte aan via de contactpagina.';
+    if (msg) { err.textContent = msg; err.hidden = false; return; }
+
+    const fd = new FormData(form);
+    const btn = form.querySelector('button')!;
+    btn.disabled = true;
+    try {
+      const r = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          bedrijf: fd.get('bedrijf'), kvk: fd.get('kvk'), naam: fd.get('naam'), email: fd.get('email'),
+          deelnemers: list, trainingen: cart.map((i) => i.id),
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.checkoutUrl) throw new Error(data.error || 'Afrekenen is mislukt.');
+      location.href = data.checkoutUrl;
+    } catch (x) {
+      err.textContent = (x as Error).message;
+      err.hidden = false;
+      btn.disabled = false;
+    }
+  });
+</script>

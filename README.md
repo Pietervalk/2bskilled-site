@@ -80,13 +80,32 @@ Vul daarna per training `flowsparksCourseId` in. Trainingen zonder ID worden wel
 
 Gebruik een `test_` API-sleutel. Mollie kan `localhost` niet bereiken, dus lokaal wordt geen webhook meegestuurd. Om de webhook lokaal te testen: start een tunnel (bijv. `cloudflared tunnel --url http://localhost:4321`) en zet `SITE_URL` op die tunnel-URL.
 
-## Live zetten (Vercel)
+## Testomgeving en productie
 
-1. Zet deze map in een GitHub-repository.
+`SITE_URL` bepaalt op welk domein een build draait. Alleen `https://www.2bskilled.nl` is productie
+(`PRODUCTIE_HOST` in `src/data/site.ts`). Elk ander domein, ook `localhost` en `*.vercel.app`, is een **testomgeving**:
+
+- `<meta name="robots" content="noindex, nofollow">` op elke pagina;
+- `/robots.txt` verbiedt alles;
+- een amberkleurige testbalk bovenaan; `/llms.txt` begint met een testmelding.
+
+> `SITE_URL` wordt bij het **bouwen** gelezen. Na het wijzigen in Vercel moet je opnieuw deployen (*Deployments → Redeploy*).
+
+### Testsite op www.2bskilled.online (Vercel)
+
+1. Zet deze map in een (privé) GitHub-repository.
 2. Importeer de repository in [Vercel](https://vercel.com/new). Framework wordt automatisch herkend.
-3. Zet de variabelen uit `.env.example` onder *Settings → Environment Variables* (Production: `live_` Mollie-sleutel; Preview: `test_`).
-4. Koppel het domein `www.2bskilled.nl` en zet `2bskilled.nl` als redirect.
-5. Na livegang: sitemap (`/sitemap-index.xml`) indienen in Google Search Console én Bing Webmaster Tools.
+3. *Settings → Environment Variables*: `SITE_URL=https://www.2bskilled.online`, `MOLLIE_API_KEY=test_…`, Flowsparks-variabelen leeg (droog draaien), optioneel `CONTACT_WEBHOOK_URL`.
+4. *Settings → Domains*: voeg `www.2bskilled.online` en `2bskilled.online` toe (die laatste als redirect naar www) en zet de DNS-records die Vercel toont bij de registrar.
+5. Elke `git push` naar `main` zet automatisch een nieuwe versie live.
+
+### Livegang op www.2bskilled.nl
+
+1. Voeg `www.2bskilled.nl` (en `2bskilled.nl` als redirect) toe aan hetzelfde Vercel-project.
+2. Zet `SITE_URL=https://www.2bskilled.nl`, de `live_` Mollie-sleutel en de Flowsparks-sleutels; redeploy.
+3. Zet de DNS van het `.nl`-domein om naar Vercel. De noindex en de testbalk verdwijnen vanzelf.
+4. Dien de sitemap (`/sitemap-index.xml`) in bij Google Search Console én Bing Webmaster Tools.
+5. Laat `www.2bskilled.online` daarna doorverwijzen naar `www.2bskilled.nl`, of houd hem aan als testomgeving.
 
 ## Vindbaarheid
 

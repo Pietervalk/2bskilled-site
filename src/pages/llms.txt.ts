@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { euro, site } from '../data/site';
+import { euro, isTestomgeving, PRODUCTIE_HOST, site } from '../data/site';
 
 /**
  * /llms.txt: een korte, feitelijke samenvatting voor AI-modellen (zie llmstxt.org).
@@ -32,5 +32,7 @@ export const GET: APIRoute = async () => {
     '',
   ].join('\n');
 
-  return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  return new Response(isTestomgeving ? `# TESTOMGEVING – de echte site is https://${PRODUCTIE_HOST}\n\n${body}` : body, {
+    headers: { 'content-type': 'text/plain; charset=utf-8' },
+  });
 };

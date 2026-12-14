@@ -2,10 +2,16 @@
 import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { loadEnv } from 'vite';
 import { redirects } from './src/data/redirects.mjs';
 
+// Het domein komt uit SITE_URL (Vercel-instelling of .env). Is dat niet het productiedomein,
+// dan wordt de site als testomgeving gebouwd: noindex, robots.txt verbiedt alles, testbalk.
+const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+const SITE = (process.env.SITE_URL || env.SITE_URL || 'https://www.2bskilled.nl').replace(/\/$/, '');
+
 export default defineConfig({
-  site: 'https://www.2bskilled.nl',
+  site: SITE,
   // Pagina's worden vooraf als HTML gebouwd (snel en goed leesbaar voor Google en AI).
   // Alleen de API-routes (checkout, webhook, contact) draaien als serverfunctie.
   output: 'static',

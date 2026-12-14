@@ -27,6 +27,7 @@ h3 { font-size: 18px; line-height: 1.3; }
 p { margin: 0 0 1em; max-width: 66ch; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.testbalk { background: var(--amber); color: var(--navy); font-weight: 700; font-size: 13px; text-align: center; padding: 6px 16px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .band { padding-block: clamp(36px, 5vw, 80px); padding-inline: max(5vw, 16px); }

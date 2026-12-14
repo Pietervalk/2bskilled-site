@@ -1,8 +1,15 @@
+/** Het echte domein. Op elk ander domein (bijv. www.2bskilled.online) draait de site als testomgeving. */
+export const PRODUCTIE_HOST = 'www.2bskilled.nl';
+
+/** URL waarop deze build draait (uit SITE_URL), zonder slash aan het eind. */
+const siteUrl = String(import.meta.env.SITE ?? `https://${PRODUCTIE_HOST}`).replace(/\/$/, '');
+export const isTestomgeving = new URL(siteUrl).hostname !== PRODUCTIE_HOST;
+
 /** Vaste bedrijfsgegevens. Eén plek, zodat header, footer en schema altijd gelijk zijn. */
 export const site = {
   naam: '2bSkilled',
   bedrijf: '2bSkilled B.V.',
-  url: 'https://www.2bskilled.nl',
+  url: siteUrl,
   telefoon: '085 – 06 05 541',
   telefoonIntl: '+31850605541',
   email: 'info@2bskilled.nl',
@@ -28,8 +35,7 @@ export const organizationSchema = {
   '@id': `${site.url}/#organization`,
   name: site.bedrijf,
   url: site.url,
-  logo: `${site.url}/logo.png`,
-  email: site.email,
+  logo: `${site.url}/logo.png`,  email: site.email,
   telephone: site.telefoonIntl,
   address: {
     '@type': 'PostalAddress',

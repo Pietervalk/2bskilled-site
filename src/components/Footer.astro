@@ -9,6 +9,7 @@ const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.v
       <div>
         <span class="flogo"><img src="/logo.png" alt="2bSkilled" width="101" height="56" loading="lazy" /></span>
         <p>{site.missie}</p>
+        <p class="iso">ISO 9001-gecertificeerd · leerplatform ISO 27001-gecertificeerd</p>
       </div>
       <div>
         <h2>Uitdagingen</h2>
@@ -17,6 +18,9 @@ const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.v
       <div>
         <h2>2bSkilled</h2>
         <a href="/trainingen">Alle trainingen</a>
+        <a href="/maatwerk-en-abonnementen">Maatwerk en abonnementen</a>
+        <a href="/over-ons">Over 2bSkilled</a>
+        <a href="/veelgestelde-vragen">Veelgestelde vragen</a>
         <a href="/contact">Contact</a>
         <a href="/privacyverklaring">Privacyverklaring</a>
         <a href="/algemene-voorwaarden">Algemene voorwaarden</a>
@@ -43,5 +47,6 @@ const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.v
   address { font-style: normal; }
   .flogo { background: #fff; border-radius: 16px; padding: 8px 12px; display: inline-block; margin-bottom: 12px; }
   .flogo img { height: 56px; width: auto; display: block; }
+  .iso { font-size: 13px; font-weight: 700; color: var(--amber); }
   .copy { margin-top: 28px; font-size: 13px; color: #a9aecb; }
 </style>

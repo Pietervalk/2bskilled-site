@@ -1,0 +1,19 @@
+# Veelgestelde vragen: Bestellen en betalen
+# controleren: true = op de testomgeving gemarkeerd, zodat je het antwoord nog nakijkt. Haal weg als het klopt.
+onderwerp: "Bestellen en betalen"
+volgorde: 1
+vragen:
+  - vraag: "Hoe bestel ik een losse training?"
+    antwoord: "Kies een training op de pagina Trainingen en klik op 'In winkelwagen'. Bij het afrekenen vul je in hoeveel deelnemers er zijn en betaal je direct online. Daarna krijgt elke deelnemer automatisch een inlog voor de leeromgeving."
+  - vraag: "Hoe kan ik betalen?"
+    antwoord: "Online betaal je veilig via Mollie, bijvoorbeeld met iDEAL of een creditcard. Bestel je voor een grotere groep of liever op factuur? Neem dan contact met ons op."
+  - vraag: "Kan ik op factuur bestellen?"
+    antwoord: "Ja. Vul het contactformulier in en kies 'Bestellen op factuur'. Vermeld welke training(en) en hoeveel deelnemers. We sturen je dan een bevestiging en factuur."
+  - vraag: "Zijn de prijzen inclusief of exclusief btw?"
+    antwoord: "Alle prijzen op de site zijn per deelnemer en exclusief 21% btw. Bij het afrekenen zie je de btw en het totaalbedrag apart."
+  - vraag: "Voor hoeveel deelnemers kan ik online bestellen?"
+    antwoord: "Online bestel je voor 1 tot en met 10 deelnemers per training. Gaat het om meer mensen? Dan maken we graag een voorstel op maat, vaak met staffelkorting."
+    controleren: true
+  - vraag: "Kan ik een bestelling annuleren?"
+    antwoord: "Zolang een deelnemer nog niet begonnen is aan de training, kun je contact met ons opnemen om de mogelijkheden te bespreken. De precieze voorwaarden staan in onze algemene voorwaarden."
+    controleren: true

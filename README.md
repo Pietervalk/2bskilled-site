@@ -48,6 +48,19 @@ Vrije tekst over de training (Markdown).
 
 Opslaan, committen, pushen: Vercel zet de nieuwe versie binnen een minuut live.
 
+### Pagina's, veelgestelde vragen en foto's
+
+| Wat | Waar |
+|---|---|
+| Over ons, Maatwerk en abonnementen | `src/content/paginas/<url>.yaml` (nieuw bestand = nieuwe pagina) |
+| Veelgestelde vragen | `src/content/faq/<onderwerp>.yaml` |
+| Foto's | `src/assets/beelden/<id>.jpg`, lijst met plekken en alt-teksten in `src/data/beelden.ts` |
+| Midjourney-prompts | `docs/beeldprompts.md` |
+
+Zet tekst in YAML altijd tussen `"aanhalingstekens"` (een dubbele punt zonder aanhalingstekens breekt het bestand),
+of gebruik `|` voor een blok met meerdere alinea's. Bij een FAQ-antwoord met `controleren: true` staat op de
+testomgeving een gele markering; haal die regel weg als het antwoord klopt.
+
 **Wil het team zonder Git en code kunnen werken?** Voeg dan een CMS toe bovenop deze bestanden. Keystatic of Decap CMS werken met precies deze Markdown-bestanden; Storyblok of Sanity vragen een kleine ombouw van de content-collecties.
 
 ## Bestelflow

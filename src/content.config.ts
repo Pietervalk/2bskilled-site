@@ -14,7 +14,7 @@ const oplossingen = defineCollection({
     samenvatting: z.string(),
     seoTitel: z.string().optional(),
     seoOmschrijving: z.string().max(160),
-    icoon: z.enum(['ai', 'schild', 'certificaat', 'klembord', 'vinkje', 'slot', 'mensen', 'groei', 'kruis', 'map']),
+    icoon: z.enum(['ai', 'schild', 'certificaat', 'klembord', 'vinkje', 'slot', 'mensen', 'groei', 'kruis', 'map']), // zie Icon.astro
     volgorde: z.number().default(99),
     signalen: z.array(z.string()).default([]),
     stappen: z.array(z.object({ titel: z.string(), tekst: z.string() })).default([]),
@@ -47,4 +47,58 @@ const trainingen = defineCollection({
   }),
 });
 
-export const collections = { oplossingen, trainingen };
+/**
+ * Losse pagina's (Over 2bSkilled, Maatwerk en abonnementen, ...).
+ * Bestand: src/content/paginas/<url>.yaml  →  www.2bskilled.nl/<url>
+ * Een pagina bestaat uit een kop (hero) en een reeks secties. Tekst mag meerdere alinea's hebben:
+ * laat een witregel tussen twee alinea's. Beelden verwijzen naar een id uit src/data/beelden.ts.
+ */
+const iconen = z.enum(['ai', 'schild', 'certificaat', 'klembord', 'vinkje', 'slot', 'mensen', 'groei', 'kruis', 'map']);
+const knop = z.object({ tekst: z.string(), href: z.string(), stijl: z.enum(['pri', 'sec']).default('pri') });
+const paginas = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/paginas' }),
+  schema: z.object({
+    titel: z.string(), // naam in menu en kruimelpad
+    seoTitel: z.string(),
+    seoOmschrijving: z.string().max(160),
+    soort: z.enum(['AboutPage', 'WebPage']).default('WebPage'),
+    kicker: z.string(),
+    kop: z.string(),
+    intro: z.string(),
+    beeld: z.string().optional(),
+    knoppen: z.array(knop).default([]),
+    secties: z.array(
+      z.object({
+        anker: z.string().optional(), // voor links als /pagina#anker
+        achtergrond: z.enum(['wit', 'zand', 'mint', 'donker']).default('wit'),
+        kicker: z.string().optional(),
+        titel: z.string(),
+        tekst: z.string().optional(),
+        lijst: z.array(z.string()).default([]),
+        kaarten: z
+          .array(z.object({ icoon: iconen.optional(), titel: z.string(), tekst: z.string(), link: z.string().optional(), linkTekst: z.string().optional() }))
+          .default([]),
+        stappen: z.array(z.object({ titel: z.string(), tekst: z.string() })).default([]),
+        beeld: z.string().optional(),
+        beeldLinks: z.boolean().default(false),
+        knoppen: z.array(knop).default([]),
+      }),
+    ),
+  }),
+});
+
+/**
+ * Veelgestelde vragen, per onderwerp. Bestand: src/content/faq/<onderwerp>.yaml
+ * Zet `controleren: true` bij een antwoord dat nog nagekeken moet worden:
+ * op de testomgeving krijgt het dan een gele markering.
+ */
+const faq = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/faq' }),
+  schema: z.object({
+    onderwerp: z.string(),
+    volgorde: z.number().default(99),
+    vragen: z.array(z.object({ vraag: z.string(), antwoord: z.string(), controleren: z.boolean().default(false) })),
+  }),
+});
+
+export const collections = { oplossingen, trainingen, paginas, faq };

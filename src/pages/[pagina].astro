@@ -1,0 +1,97 @@
+---
+/**
+ * Losse pagina's uit src/content/paginas/<url>.yaml (Over 2bSkilled, Maatwerk en abonnementen, ...).
+ * Een nieuw .yaml-bestand daar = een nieuwe pagina. De opmaak hieronder hoef je niet aan te passen.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Beeld from '../components/Beeld.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('paginas');
+  return paginas.map((p) => ({ params: { pagina: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: CollectionEntry<'paginas'> };
+const d = p.data;
+
+/** Tekst met witregels → losse alinea's */
+const alineas = (t?: string) => (t ?? '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+const klasse = { wit: '', zand: 'beige', mint: 'mint', donker: 'dark' } as const;
+
+const schema = [
+  {
+    '@type': d.soort,
+    name: d.seoTitel,
+    description: d.seoOmschrijving,
+    url: `${site.url}/${p.id}`,
+    about: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: d.titel, item: `${site.url}/${p.id}` },
+    ],
+  },
+];
+---
+<Base title={d.seoTitel} description={d.seoOmschrijving} schema={schema}>
+  <section class:list={['hero', { single: !d.beeld }]}>
+    <div class="in">
+      <div>
+        <nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › {d.titel}</nav>
+        <span class="kick">{d.kicker}</span>
+        <h1>{d.kop}</h1>
+        {alineas(d.intro).map((a) => <p>{a}</p>)}
+        {d.knoppen.length > 0 && <div class="row">{d.knoppen.map((k) => <a class:list={['btn', k.stijl]} href={k.href}>{k.tekst}</a>)}</div>}
+      </div>
+      {d.beeld && <Beeld id={d.beeld} eager />}
+    </div>
+  </section>
+
+  {d.secties.map((s) => (
+    <section class:list={['band', klasse[s.achtergrond]]} id={s.anker}>
+      <div class:list={['in', { two: s.beeld, links: s.beeldLinks }]}>
+        <div>
+          {s.kicker && <span class="kick">{s.kicker}</span>}
+          <h2>{s.titel}</h2>
+          {alineas(s.tekst).map((a) => <p>{a}</p>)}
+          {s.lijst.length > 0 && <ul class="vink">{s.lijst.map((l) => <li>{l}</li>)}</ul>}
+          {s.beeld && s.knoppen.length > 0 && <div class="row">{s.knoppen.map((k) => <a class:list={['btn', k.stijl]} href={k.href}>{k.tekst}</a>)}</div>}
+        </div>
+        {s.beeld && <Beeld id={s.beeld} />}
+      </div>
+      {s.kaarten.length > 0 && (
+        <div class="in grid" style="margin-top:22px">
+          {s.kaarten.map((k, i) => (
+            <div class="card">
+              {k.icoon && <div class:list={['ico', 'hex', { am: i % 2 === 1 }]}><Icon name={k.icoon} /></div>}
+              <h3>{k.titel}</h3>
+              {alineas(k.tekst).map((a) => <p>{a}</p>)}
+              {k.link && <a class="more" href={k.link}>{k.linkTekst ?? 'Lees meer'}</a>}
+            </div>
+          ))}
+        </div>
+      )}
+      {s.stappen.length > 0 && (
+        <div class="in steps">{s.stappen.map((st, i) => <div class="step"><b><span class="nr">{i + 1}</span>{st.titel}</b><p>{st.tekst}</p></div>)}</div>
+      )}
+      {!s.beeld && s.knoppen.length > 0 && (
+        <div class="in row" style="margin-top:22px">{s.knoppen.map((k) => <a class:list={['btn', k.stijl]} href={k.href}>{k.tekst}</a>)}</div>
+      )}
+    </section>
+  ))}
+</Base>
+
+<style>
+  .two.links > :first-child { order: 2; }
+  @media (max-width: 860px) { .two.links > :first-child { order: 0; } }
+  .vink { list-style: none; padding: 0; margin: 0 0 1em; display: grid; gap: 8px; max-width: 66ch; }
+  .vink li { padding-left: 30px; position: relative; }
+  .vink li::before { content: ''; position: absolute; left: 0; top: 4px; width: 18px; height: 16px; background: var(--green); clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+  .dark .vink li::before { background: var(--amber); }
+  .dark .card { color: var(--ink); }
+  .nr { display: inline-grid; place-items: center; width: 28px; height: 26px; margin-right: 8px; background: var(--amber); color: var(--navy); font-size: 14px; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+</style>

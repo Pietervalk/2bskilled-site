@@ -1,0 +1,113 @@
+# Pagina: www.2bskilled.nl/over-ons
+# Tips bij het aanpassen:
+# - Zet tekst altijd tussen "aanhalingstekens", of gebruik | voor een blok met meerdere alinea's.
+# - Een witregel binnen een blok = een nieuwe alinea.
+# - Beelden: zie src/data/beelden.ts.
+
+titel: "Over 2bSkilled"
+seoTitel: "Over 2bSkilled | Kennispartner voor digitaal leren, ISO 9001-gecertificeerd"
+seoOmschrijving: "2bSkilled uit Gorinchem maakt kennis over veiligheid, kwaliteit, HR en AI begrijpelijk en digitaal. ISO 9001-gecertificeerd, op een ISO 27001-platform."
+soort: AboutPage
+kicker: "Over 2bSkilled"
+kop: "Kennis die blijft hangen, ook na de training"
+intro: |
+  Regels veranderen, systemen worden vernieuwd, nieuwe collega's beginnen en AI schuift aan op de werkvloer. Bij elke verandering hoort nieuwe kennis. De vraag is alleen: komt die kennis ook echt aan bij de mensen die ermee moeten werken?
+
+  Daar zijn wij voor. 2bSkilled vertaalt wat medewerkers moeten weten naar korte, heldere en digitale leervormen. Zodat kennis niet in een map of op SharePoint blijft liggen, maar terugkomt in het dagelijkse werk.
+beeld: over-hero
+knoppen:
+  - tekst: "Vertel ons wat er speelt"
+    href: "/contact?type=Kennismaking"
+    stijl: pri
+  - tekst: "Bekijk onze oplossingen"
+    href: "/"
+    stijl: sec
+
+secties:
+  - achtergrond: wit
+    kicker: "Wie we zijn"
+    titel: "Een kennispartner uit de praktijk"
+    tekst: |
+      2bSkilled is in 2019 opgericht in Gorinchem door mensen die jarenlang trainden, adviseerden en auditeerden. We weten dus hoe het werkt op een bouwplaats, in een magazijn en op kantoor, en hoe groot de afstand tussen een procedure en het echte werk kan zijn.
+
+      Die ervaring zit in alles wat we maken. We schrijven zonder vakjargon, houden het kort waar het kan en zorgen dat medewerkers snappen waarom iets belangrijk is. Leren mag best leuk zijn, en een glimlach helpt vaak meer dan een extra pagina tekst.
+    beeld: over-praktijk
+
+  - achtergrond: mint
+    kicker: "Waar we je mee helpen"
+    titel: "Van verandering naar kennis die werkt"
+    tekst: "We beginnen bij je vraag, niet bij een cursus. Wat moeten medewerkers weten, wanneer hebben ze dat nodig, en hoe laat je zien dat het geregeld is? Daarna kiezen we het middel dat past."
+    kaarten:
+      - icoon: schild
+        titel: "Veiligheid en preventie"
+        tekst: "VCA, BHV, toolboxen en veiligheidsgedrag. Zodat iedereen weet wat er verwacht wordt, en waarom."
+        link: "/oplossingen/veiligheidsgedrag"
+        linkTekst: "Veilig werken"
+      - icoon: klembord
+        titel: "Kwaliteit en compliance"
+        tekst: "Normkennis over ISO 9001, ISO 14001 en de CO2-prestatieladder, en goed voorbereid op de audit."
+        link: "/oplossingen/iso-en-compliance"
+        linkTekst: "ISO en compliance"
+      - icoon: ai
+        titel: "AI en informatiebeveiliging"
+        tekst: "AI-geletterdheid, verantwoord gebruik van AI, AVG en phishing herkennen."
+        link: "/oplossingen/ai-op-de-werkvloer"
+        linkTekst: "AI op de werkvloer"
+      - icoon: mensen
+        titel: "HR en organisatie"
+        tekst: "Onboarding, een digitaal personeelshandboek, sociale veiligheid en verzuim."
+        link: "/oplossingen/hr-en-verzuim"
+        linkTekst: "HR en verzuim"
+
+  - achtergrond: zand
+    anker: certificeringen
+    kicker: "Kwaliteit en veiligheid"
+    titel: "Aantoonbaar zorgvuldig"
+    tekst: |
+      Je vertrouwt ons de kennis van je organisatie en de gegevens van je medewerkers toe. Daar gaan we zorgvuldig mee om, en dat laten we ook toetsen.
+    kaarten:
+      - icoon: certificaat
+        titel: "2bSkilled is ISO 9001-gecertificeerd"
+        tekst: "Ons kwaliteitsmanagementsysteem is gecertificeerd volgens ISO 9001. Dat betekent vaste afspraken over hoe we trainingen ontwikkelen, testen en verbeteren, en dat we elk jaar kritisch naar onszelf kijken."
+      - icoon: slot
+        titel: "Ons leerplatform is ISO 27001-gecertificeerd"
+        tekst: "De leeromgeving waarin medewerkers hun trainingen volgen, draait op een platform met een ISO 27001-certificaat voor informatiebeveiliging. Zo zijn deelnemersgegevens en resultaten goed beschermd."
+      - icoon: vinkje
+        titel: "Zorgvuldig met persoonsgegevens"
+        tekst: "We verwerken alleen de gegevens die nodig zijn om een training te volgen, en werken volgens de AVG."
+        link: "/privacyverklaring"
+        linkTekst: "Lees onze privacyverklaring"
+
+  - achtergrond: wit
+    kicker: "Samenwerken en verbinden"
+    titel: "Samen bereik je meer"
+    tekst: |
+      We werken direct voor organisaties, maar ook samen met adviseurs, arbodiensten, HR-professionals, veiligheidskundigen en softwareleveranciers. Zij brengen hun vakkennis mee, wij zorgen dat die kennis op een eenvoudige manier bij medewerkers terechtkomt.
+
+      Zo bouwden we onder meer een onboarding-e-learning voor Phronesys, een kennisplatform voor branchevereniging RSC en een AI-geletterdheidstraject met Safety.nl.
+    beeld: over-samen
+    beeldLinks: true
+    knoppen:
+      - tekst: "Meer over maatwerk"
+        href: "/maatwerk-en-abonnementen"
+        stijl: sec
+
+  - achtergrond: donker
+    titel: "Waar we in geloven"
+    tekst: "We geloven dat kennis de sleutel is tot groei. Door leren eenvoudig, toegankelijk en relevant te maken, helpen we organisaties en medewerkers om bij te blijven, nu en in de toekomst. Dat doen we vanuit vier waarden."
+    kaarten:
+      - titel: "Kennis"
+        tekst: "Praktisch, actueel en direct toepasbaar."
+      - titel: "Samenwerken en verbinden"
+        tekst: "Met jou, je team en onze partners."
+      - titel: "Met aandacht"
+        tekst: "Voor je vraag en voor je mensen."
+      - titel: "Eenvoud"
+        tekst: "Leren zonder gedoe of vakjargon."
+    knoppen:
+      - tekst: "Maak kennis met ons"
+        href: "/contact?type=Kennismaking"
+        stijl: pri
+      - tekst: "Veelgestelde vragen"
+        href: "/veelgestelde-vragen"
+        stijl: sec

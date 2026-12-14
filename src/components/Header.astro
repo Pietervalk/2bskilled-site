@@ -2,8 +2,10 @@
 const path = Astro.url.pathname;
 const links = [
   { href: '/', label: 'Uitdagingen' },
-  { href: '/oplossingen/ai-op-de-werkvloer', label: 'AI op de werkvloer', hide: true },
-  { href: '/trainingen', label: 'Trainingen', hide: true },
+  { href: '/trainingen', label: 'Trainingen' },
+  { href: '/maatwerk-en-abonnementen', label: 'Maatwerk', hide: true },
+  { href: '/over-ons', label: 'Over ons', hide: true },
+  { href: '/veelgestelde-vragen', label: 'Vragen', hide: true },
   { href: '/contact', label: 'Contact' },
 ];
 const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -31,5 +33,5 @@ const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(
   nav a:hover, nav a[aria-current] { background: var(--mint); }
   .cartbtn { font-size: 14px; padding: 8px 14px; background: var(--navy); color: #fff; }
   .cartbtn b { background: var(--amber); color: var(--navy); border-radius: 99px; font-size: 12px; padding: 1px 7px; }
-  @media (max-width: 860px) { .hide { display: none; } }
+  @media (max-width: 900px) { .hide { display: none; } }
 </style>

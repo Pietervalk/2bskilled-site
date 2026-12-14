@@ -1,0 +1,118 @@
+---
+/**
+ * Veelgestelde vragen. De vragen zelf staan in src/content/faq/<onderwerp>.yaml.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Beeld from '../components/Beeld.astro';
+import { isTestomgeving, site } from '../data/site';
+
+const onderwerpen = (await getCollection('faq')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const aantal = onderwerpen.reduce((n, o) => n + o.data.vragen.length, 0);
+
+const schema = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: onderwerpen.flatMap((o) =>
+      o.data.vragen.map((v) => ({ '@type': 'Question', name: v.vraag, acceptedAnswer: { '@type': 'Answer', text: v.antwoord } })),
+    ),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Veelgestelde vragen', item: `${site.url}/veelgestelde-vragen` },
+    ],
+  },
+];
+---
+<Base
+  title="Veelgestelde vragen over e-learning, bestellen en certificaten | 2bSkilled"
+  description="Antwoorden op vragen over bestellen, de leeromgeving, certificaten, AI-geletterdheid, privacy, maatwerk en het Skill Spark-abonnement."
+  schema={schema}
+>
+  <section class="hero">
+    <div class="in">
+      <div>
+        <nav class="crumb" aria-label="Kruimelpad"><a href="/">Home</a> › Veelgestelde vragen</nav>
+        <span class="kick">Veelgestelde vragen</span>
+        <h1>Hoe kunnen we je helpen?</h1>
+        <p>Hier vind je antwoord op de {aantal} vragen die we het vaakst krijgen. Staat je vraag er niet bij? Bel of mail ons gerust, we helpen je graag persoonlijk.</p>
+        <label class="zoek">Zoek in de vragen
+          <input type="search" id="faq-zoek" placeholder="Bijvoorbeeld: certificaat, factuur, AI Act" autocomplete="off" />
+        </label>
+        <p class="note" id="faq-geen" hidden>Geen vragen gevonden. <a href="/contact">Stel je vraag aan ons</a>.</p>
+      </div>
+      <Beeld id="faq-hulp" eager />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in faq">
+      <nav class="chips onderwerpen" aria-label="Onderwerpen">
+        {onderwerpen.map((o) => <a class="chip" href={`#${o.id}`}>{o.data.onderwerp}</a>)}
+      </nav>
+      <div>
+        {onderwerpen.map((o) => (
+          <section id={o.id} class="groep" data-groep>
+            <h2>{o.data.onderwerp}</h2>
+            {o.data.vragen.map((v) => (
+              <details data-vraag>
+                <summary>
+                  {v.vraag}
+                  {isTestomgeving && v.controleren && <span class="check">controleren</span>}
+                </summary>
+                <p>{v.antwoord}</p>
+              </details>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="in two">
+      <div><h2>Staat je vraag er niet bij?</h2><p>We reageren binnen één werkdag. Of bel ons direct, dan denken we meteen met je mee.</p></div>
+      <div class="row">
+        <a class="btn pri" href="/contact">Stel je vraag</a>
+        <a class="btn sec" href={`tel:${site.telefoonIntl}`}>Bel {site.telefoon}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const zoek = document.querySelector<HTMLInputElement>('#faq-zoek')!;
+  const geen = document.querySelector<HTMLElement>('#faq-geen')!;
+  zoek.addEventListener('input', () => {
+    const q = zoek.value.trim().toLowerCase();
+    let gevonden = 0;
+    document.querySelectorAll<HTMLElement>('[data-groep]').forEach((g) => {
+      let inGroep = 0;
+      g.querySelectorAll<HTMLDetailsElement>('[data-vraag]').forEach((d) => {
+        const past = !q || d.textContent!.toLowerCase().includes(q);
+        d.hidden = !past;
+        d.open = !!q && past;
+        if (past) inGroep++;
+      });
+      g.hidden = inGroep === 0;
+      gevonden += inGroep;
+    });
+    geen.hidden = gevonden > 0;
+  });
+</script>
+
+<style>
+  .zoek { margin-top: 8px; max-width: 520px; }
+  .faq { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; max-width: 1100px; }
+  .onderwerpen { flex-direction: column; align-items: stretch; position: sticky; top: 96px; }
+  .onderwerpen .chip { border-radius: 14px; }
+  .groep { margin-bottom: 36px; scroll-margin-top: 96px; }
+  .groep h2 { font-size: 22px; }
+  .check { margin-left: 8px; font-size: 11px; font-weight: 700; background: var(--amber); color: var(--navy); border-radius: 99px; padding: 2px 8px; vertical-align: middle; }
+  @media (max-width: 860px) {
+    .faq { grid-template-columns: minmax(0, 1fr); }
+    .onderwerpen { position: static; flex-direction: row; }
+  }
+</style>

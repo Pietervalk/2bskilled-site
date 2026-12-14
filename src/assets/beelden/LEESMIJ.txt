@@ -1,0 +1,9 @@
+Zet hier de foto's voor de site, met de id als bestandsnaam:
+
+  over-hero.jpg, over-praktijk.jpg, over-samen.jpg,
+  maatwerk-hero.jpg, abonnement-team.jpg, faq-hulp.jpg
+
+Toegestaan: jpg, jpeg, png of webp. Liefst minstens 1600 pixels breed.
+De site verkleint en optimaliseert ze automatisch.
+De lijst met plekken en alt-teksten staat in src/data/beelden.ts.
+Prompts voor Midjourney: docs/beeldprompts.md

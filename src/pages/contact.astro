@@ -33,7 +33,9 @@ const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.v
                 <option>Offerte voor een team</option>
                 <option>Bestellen op factuur</option>
                 <option>Maatwerk e-learning</option>
+                <option>Skill Spark-abonnement</option>
                 <option>Kennismaking</option>
+                <option>Andere vraag</option>
               </select>
             </label>
             <label>Aantal medewerkers
@@ -76,6 +78,10 @@ const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.v
   // Onderwerp vooraf aanvinken via ?onderwerp=<oplossing>
   const pre = new URLSearchParams(location.search).get('onderwerp');
   if (pre) form.querySelectorAll<HTMLInputElement>('input[name=interesse]').forEach((c) => (c.checked = c.value === pre));
+  // Soort vraag vooraf kiezen via ?type=<tekst van de optie>, bijv. ?type=Skill Spark-abonnement
+  const type = new URLSearchParams(location.search).get('type');
+  const select = form.querySelector<HTMLSelectElement>('#type')!;
+  if (type && [...select.options].some((o) => o.text === type)) select.value = type;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

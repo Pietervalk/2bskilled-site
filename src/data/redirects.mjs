@@ -11,8 +11,9 @@ export const redirects = {
   '/oplossingen': s('/'),
   '/e-learning': s('/trainingen'),
   '/online-bestellen': s('/trainingen'),
-  '/over-ons': s('/#waarom'),
   '/klanten': s('/#klantcases'),
+  '/faq': s('/veelgestelde-vragen'),
+  '/maatwerk': s('/maatwerk-en-abonnementen'),
 
   // Producten (WooCommerce) -> trainingen
   '/product/ai-geletterdheid': s('/trainingen/ai-geletterdheid'),
@@ -51,7 +52,7 @@ export const redirects = {
   '/product/vca-vol-in-het-pools': s('/trainingen/vca-vol-pools'),
   '/product/e-learning-interventies-hr-professionals-en-casemanagers': s('/trainingen/interventies-hr-en-casemanagers'),
   '/product/2b_conflicten_casem': s('/trainingen/conflicten-casemanagement'),
-  '/product/skill-spark-abonnement-onbeperkt-le': s('/trainingen/skill-spark-abonnement'),
+  '/product/skill-spark-abonnement-onbeperkt-le': s('/maatwerk-en-abonnementen#abonnement'),
 
   // Oude menu- en SEO-landingspagina's -> oplossingen
   '/klanten/ai-geletterdheid-safety': s('/oplossingen/ai-op-de-werkvloer'),
@@ -67,7 +68,7 @@ export const redirects = {
   '/e-learning/personeelshandboek': s('/trainingen/e-personeelshandboek'),
   '/e-learning/gedragsverandering': s('/oplossingen/veiligheidsgedrag'),
   '/e-learning/toolboxen': s('/oplossingen/veiligheidsgedrag'),
-  '/e-learning-op-maat': s('/contact'),
+  '/e-learning-op-maat': s('/maatwerk-en-abonnementen'),
   '/e-learning-preventie': s('/oplossingen/rie-en-arbo'),
   '/e-learning-preventie-2': s('/oplossingen/rie-en-arbo'),
   '/elearning-preventie': s('/oplossingen/rie-en-arbo'),

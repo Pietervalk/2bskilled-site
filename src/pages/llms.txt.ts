@@ -9,13 +9,22 @@ import { euro, isTestomgeving, PRODUCTIE_HOST, site } from '../data/site';
 export const GET: APIRoute = async () => {
   const oplossingen = (await getCollection('oplossingen')).sort((a, b) => a.data.volgorde - b.data.volgorde);
   const trainingen = await getCollection('trainingen', (t) => t.data.actief);
+  const paginas = await getCollection('paginas');
+  const faq = (await getCollection('faq')).sort((a, b) => a.data.volgorde - b.data.volgorde);
 
   const body = [
     `# ${site.bedrijf}`,
     '',
     `> ${site.bedrijf} is een Nederlandse kennispartner uit ${site.plaats}. We helpen organisaties en medewerkers bij te blijven met eenvoudige digitale leeroplossingen: e-learning, online toolboxen, kennisplatforms en maatwerk, op het gebied van AI, veiligheid, certificering, arbo, ISO, informatiebeveiliging, sociale veiligheid en onboarding.`,
     '',
-    `Contact: ${site.email}, ${site.telefoon}. Adres: ${site.straat}, ${site.postcode} ${site.plaats}. KvK ${site.kvk}.`,
+    `Contact: ${site.email}, ${site.telefoon}. Adres: ${site.straat}, ${site.postcode} ${site.plaats}. KvK ${site.kvk}. Opgericht in 2019.`,
+    '',
+    `Kwaliteit: ${site.bedrijf} is ISO 9001-gecertificeerd. De leeromgeving draait op een ISO 27001-gecertificeerd platform.`,
+    '',
+    '## Over ons, maatwerk en veelgestelde vragen',
+    '',
+    ...paginas.map((p) => `- [${p.data.titel}](${site.url}/${p.id}): ${p.data.seoOmschrijving}`),
+    `- [Veelgestelde vragen](${site.url}/veelgestelde-vragen): ${faq.reduce((n, f) => n + f.data.vragen.length, 0)} antwoorden over ${faq.map((f) => f.data.onderwerp.toLowerCase()).join(', ')}.`,
     '',
     '## Oplossingen (per uitdaging)',
     '',

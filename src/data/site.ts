@@ -35,7 +35,10 @@ export const organizationSchema = {
   '@id': `${site.url}/#organization`,
   name: site.bedrijf,
   url: site.url,
-  logo: `${site.url}/logo.png`,  email: site.email,
+  logo: `${site.url}/logo.png`,
+  email: site.email,
+  foundingDate: '2019-11-19',
+  hasCertification: { '@type': 'Certification', name: 'ISO 9001' },
   telephone: site.telefoonIntl,
   address: {
     '@type': 'PostalAddress',

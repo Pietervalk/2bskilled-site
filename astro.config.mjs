@@ -7,8 +7,10 @@ import { redirects } from './src/data/redirects.mjs';
 
 // Het domein komt uit SITE_URL (Vercel-instelling of .env). Is dat niet het productiedomein,
 // dan wordt de site als testomgeving gebouwd: noindex, robots.txt verbiedt alles, testbalk.
+// Zonder SITE_URL: lokaal (npm run dev) als testomgeving, anders het productiedomein.
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
-const SITE = (process.env.SITE_URL || env.SITE_URL || 'https://www.2bskilled.nl').replace(/\/$/, '');
+const isDev = process.argv.includes('dev');
+const SITE = (process.env.SITE_URL || env.SITE_URL || (isDev ? 'http://localhost:4321' : 'https://www.2bskilled.nl')).replace(/\/$/, '');
 
 export default defineConfig({
   site: SITE,

@@ -1,0 +1,16 @@
+# Veelgestelde vragen: Kwaliteit, veiligheid en privacy
+onderwerp: "Kwaliteit, veiligheid en privacy"
+volgorde: 5
+vragen:
+  - vraag: "Is 2bSkilled gecertificeerd?"
+    antwoord: "Ja. 2bSkilled is ISO 9001-gecertificeerd. Ons kwaliteitsmanagementsysteem zorgt voor vaste afspraken over hoe we trainingen ontwikkelen, testen en verbeteren."
+  - vraag: "Hoe veilig is de leeromgeving?"
+    antwoord: "De leeromgeving draait op een platform dat ISO 27001-gecertificeerd is, de internationale norm voor informatiebeveiliging. Gegevens van deelnemers en hun resultaten zijn daardoor goed beschermd."
+  - vraag: "Wat doen jullie met de gegevens van deelnemers?"
+    antwoord: "We gebruiken alleen de gegevens die nodig zijn om een deelnemer toegang te geven en de voortgang bij te houden, zoals naam en e-mailadres. We verwerken ze volgens de AVG. Lees er meer over in onze privacyverklaring."
+  - vraag: "Waar worden de gegevens opgeslagen?"
+    antwoord: "De gegevens van deelnemers worden opgeslagen binnen de Europese Unie."
+    controleren: true
+  - vraag: "Kunnen we een verwerkersovereenkomst afsluiten?"
+    antwoord: "Ja. Organisaties die medewerkers bij ons laten trainen, kunnen een verwerkersovereenkomst met ons afsluiten. Vraag ernaar via het contactformulier."
+    controleren: true

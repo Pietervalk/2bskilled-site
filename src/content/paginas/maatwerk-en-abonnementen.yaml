@@ -1,0 +1,111 @@
+# Pagina: www.2bskilled.nl/maatwerk-en-abonnementen
+# Tips: zie over-ons.yaml.
+
+titel: "Maatwerk en abonnementen"
+seoTitel: "E-learning op maat en Skill Spark-abonnement | 2bSkilled"
+seoOmschrijving: "Een e-learning op maat van je eigen werkwijze, een jaarabonnement voor je hele team of een eigen online academy. Ontdek wat het beste bij je past."
+kicker: "Maatwerk en abonnementen"
+kop: "Leren dat past bij jouw organisatie"
+intro: |
+  Soms is één losse training precies wat je nodig hebt. Maar wil je je eigen werkwijze overbrengen, of je hele team blijven ontwikkelen? Dan is een vaste aanpak slimmer en voordeliger.
+
+  Kies wat bij je past: een e-learning op maat, een abonnement waarmee je team onbeperkt leert, of een eigen leeromgeving waar alles samenkomt.
+beeld: maatwerk-hero
+knoppen:
+  - tekst: "Bespreek je idee"
+    href: "/contact?type=Maatwerk e-learning"
+    stijl: pri
+  - tekst: "Vergelijk de mogelijkheden"
+    href: "#vergelijk"
+    stijl: sec
+
+secties:
+  - achtergrond: mint
+    anker: vergelijk
+    kicker: "Drie manieren om samen te werken"
+    titel: "Wat past bij jouw vraag?"
+    kaarten:
+      - icoon: vinkje
+        titel: "Losse trainingen"
+        tekst: "Voor één tot tien medewerkers die snel een bepaalde training moeten volgen. Direct online te bestellen en te betalen, en deelnemers krijgen meteen een inlog."
+        link: "/trainingen"
+        linkTekst: "Naar de trainingen"
+      - icoon: groei
+        titel: "Skill Spark-abonnement"
+        tekst: "Een jaarabonnement waarmee je hele team toegang heeft tot ons aanbod. Eén vast bedrag, geen losse bestellingen meer en leren wanneer het uitkomt."
+        link: "#abonnement"
+        linkTekst: "Over Skill Spark"
+      - icoon: klembord
+        titel: "Maatwerk en eigen academy"
+        tekst: "Een e-learning over je eigen werkwijze, beleid of product. Of een complete leeromgeving in je eigen huisstijl, met al je trainingen op één plek."
+        link: "#maatwerk"
+        linkTekst: "Over maatwerk"
+
+  - achtergrond: wit
+    anker: abonnement
+    kicker: "Skill Spark-abonnement"
+    titel: "Onbeperkt leren met je hele team"
+    tekst: |
+      Wil je medewerkers blijven ontwikkelen zonder steeds losse trainingen te regelen? Met Skill Spark krijgt je team voor een vast bedrag per jaar toegang tot onze e-learnings en korte modules over veiligheid, arbo, kwaliteit en HR.
+
+      Medewerkers leren in hun eigen tempo en precies op het moment dat een onderwerp speelt. Handig bij het inwerken van nieuwe collega's, en net zo handig om kennis op peil te houden.
+    lijst:
+      - "Toegang tot uitgebreide e-learnings én korte, direct toepasbare modules"
+      - "Pakketten voor kleine en grotere teams"
+      - "Overzicht van voortgang en certificaten op één plek"
+      - "Het aanbod groeit mee: nieuwe trainingen komen er vanzelf bij"
+      - "Aan te vullen met eigen procedures of branchespecifieke modules"
+    beeld: abonnement-team
+    knoppen:
+      - tekst: "Vraag de pakketten en prijzen op"
+        href: "/contact?type=Skill Spark-abonnement"
+        stijl: pri
+
+  - achtergrond: zand
+    anker: maatwerk
+    kicker: "E-learning op maat"
+    titel: "Van jouw kennis naar een goede e-learning"
+    tekst: |
+      Een document online zetten is nog geen e-learning. Wij kijken eerst naar wat medewerkers na afloop moeten weten, herkennen of kunnen. Daarna maken we er iets van dat aansluit bij hun werk: met praktijksituaties, vragen, video, animaties of een AI-avatar, waar dat iets toevoegt.
+
+      Maatwerk is slim als het onderwerp specifiek is voor jouw organisatie, of als je iets wilt leren dat nog niet in ons aanbod staat. Bijvoorbeeld:
+    lijst:
+      - "Eigen werkwijzen, procedures en veiligheidsinstructies"
+      - "Onboarding- en introductieprogramma's voor nieuwe collega's"
+      - "Kennis van je interne experts, vastgelegd voordat ze met pensioen gaan"
+      - "Uitleg over je software of product voor gebruikers of klanten"
+      - "Kennis die je wilt delen met leden, partners of klanten"
+    kaarten:
+      - icoon: vinkje
+        titel: "Skill Boosters en microlearning"
+        tekst: "Korte modules van een paar minuten over één onderwerp. Ideaal als opfrisser of als toolbox."
+      - icoon: ai
+        titel: "E-learnings en online trainingen"
+        tekst: "Een complete training met uitleg, praktijkopdrachten en een toets met certificaat."
+      - icoon: map
+        titel: "Kennisplatform of eigen academy"
+        tekst: "Eén omgeving in je eigen huisstijl met trainingen, instructies, nieuws en kennistesten."
+
+  - achtergrond: mint
+    kicker: "Zo werken we"
+    titel: "In vier stappen naar je eigen e-learning"
+    stappen:
+      - titel: "Leervraag in kaart"
+        tekst: "We bespreken je doelgroep, de leerdoelen en wat er in de praktijk anders moet."
+      - titel: "Passende oplossing"
+        tekst: "Samen kiezen we de vorm: kort of uitgebreid, met of zonder toets, los of in een academy."
+      - titel: "Ontwikkelen en testen"
+        tekst: "Wij maken de training, jij en je experts kijken mee. We testen hem met echte gebruikers."
+      - titel: "Klaar voor gebruik"
+        tekst: "We zetten de training klaar in de leeromgeving en zorgen dat iedereen een inlog heeft."
+
+  - achtergrond: donker
+    titel: "Benieuwd wat er mogelijk is?"
+    tekst: "Vertel ons wat je wilt bereiken. We denken graag mee, ook als je nog niet precies weet welke vorm het beste past. Een eerste gesprek is altijd vrijblijvend."
+    knoppen:
+      - tekst: "Maak een afspraak"
+        href: "/contact?type=Maatwerk e-learning"
+        stijl: pri
+      - tekst: "Veelgestelde vragen over maatwerk"
+        href: "/veelgestelde-vragen#maatwerk-en-abonnementen"
+        stijl: sec

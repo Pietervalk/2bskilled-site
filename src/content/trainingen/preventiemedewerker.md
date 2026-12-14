@@ -1,9 +1,10 @@
 ---
 titel: "Preventiemedewerker"
 oplossing: rie-en-arbo
+ookBij: [iso-en-compliance]
 korteOmschrijving: "Alles voor je rol als preventiemedewerker."
 seoOmschrijving: "Alles voor je rol als preventiemedewerker."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 175
 kenmerken:
   - Online
   - Certificaat

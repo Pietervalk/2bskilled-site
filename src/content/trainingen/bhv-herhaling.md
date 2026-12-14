@@ -1,9 +1,10 @@
 ---
 titel: "BHV herhaling"
-oplossing: certificering
+oplossing: bhv
+ookBij: [rie-en-arbo]
 korteOmschrijving: "Alleen herhalen wat je nog niet weet."
 seoOmschrijving: "Alleen herhalen wat je nog niet weet."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 239
 kenmerken:
   - Online
   - Optioneel praktijkdag

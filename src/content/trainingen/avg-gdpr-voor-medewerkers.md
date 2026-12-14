@@ -1,9 +1,10 @@
 ---
 titel: "AVG/GDPR voor medewerkers"
 oplossing: informatiebeveiliging
+ookBij: [ai-op-de-werkvloer]
 korteOmschrijving: "Zorgvuldig omgaan met persoonsgegevens."
 seoOmschrijving: "Zorgvuldig omgaan met persoonsgegevens."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 49
 kenmerken:
   - Online
 # flowsparksCourseId: ""   # TODO: cursus-ID uit Flowsparks

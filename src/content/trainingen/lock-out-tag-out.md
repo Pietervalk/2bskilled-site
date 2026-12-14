@@ -1,6 +1,7 @@
 ---
 titel: "Lock-out Tag-out"
-oplossing: veiligheidsgedrag
+oplossing: rie-en-arbo
+ookBij: []
 korteOmschrijving: "Installaties veilig energievrij maken."
 seoOmschrijving: "Installaties veilig energievrij maken."
 # prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'

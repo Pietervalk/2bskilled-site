@@ -1,9 +1,10 @@
 ---
 titel: "Mijn Mammoet – gedragsverandering veilig werken"
 oplossing: veiligheidsgedrag
+ookBij: [iso-en-compliance]
 korteOmschrijving: "Een methode om onveilig gedrag duurzaam te veranderen."
 seoOmschrijving: "Een methode om onveilig gedrag duurzaam te veranderen."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 175
 kenmerken:
   - Online
   - Teamaanpak

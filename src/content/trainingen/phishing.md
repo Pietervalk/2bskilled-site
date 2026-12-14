@@ -1,9 +1,10 @@
 ---
 titel: "Phishing herkennen"
 oplossing: informatiebeveiliging
+ookBij: [veiligheidsgedrag]
 korteOmschrijving: "Verdachte mails, links en berichten herkennen."
 seoOmschrijving: "Verdachte mails, links en berichten herkennen."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 12.49
 kenmerken:
   - Online
 # flowsparksCourseId: ""   # TODO: cursus-ID uit Flowsparks

@@ -1,9 +1,10 @@
 ---
 titel: "Aan de slag met de RI&E"
 oplossing: rie-en-arbo
+ookBij: [iso-en-compliance]
 korteOmschrijving: "Risico-inventarisatie en plan van aanpak in de praktijk."
 seoOmschrijving: "Risico-inventarisatie en plan van aanpak in de praktijk."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 99
 kenmerken:
   - Online
 # flowsparksCourseId: ""   # TODO: cursus-ID uit Flowsparks

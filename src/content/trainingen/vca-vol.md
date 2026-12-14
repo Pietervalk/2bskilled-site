@@ -1,9 +1,10 @@
 ---
 titel: "VCA VOL e-learning"
-oplossing: certificering
+oplossing: rie-en-arbo
+ookBij: [certificering]
 korteOmschrijving: "Voor operationele leidinggevenden."
 seoOmschrijving: "Voor operationele leidinggevenden."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 139.5
 kenmerken:
   - Online
 # flowsparksCourseId: ""   # TODO: cursus-ID uit Flowsparks

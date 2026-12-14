@@ -17,7 +17,7 @@ const { oplossingen, trainingen } = Astro.props;
       <div class="tag">Oplossing: {o.data.titel}</div>
       <div class="goal">{o.data.doel}</div>
       <ul>
-        {trainingen.filter((t) => t.data.oplossing.id === o.id).map((t) => (
+        {trainingen.filter((t) => t.data.oplossing.id === o.id).slice(0, 6).map((t) => (
           <li><a href={`/trainingen/${t.id}`}>{t.data.titel}</a><span>{t.data.prijs ? euro(t.data.prijs) : 'op aanvraag'}</span></li>
         ))}
       </ul>

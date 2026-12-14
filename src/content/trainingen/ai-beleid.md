@@ -1,9 +1,10 @@
 ---
 titel: "AI-beleid"
 oplossing: ai-op-de-werkvloer
+ookBij: [informatiebeveiliging]
 korteOmschrijving: "Voor leidinggevenden: afspraken over tools, data en verantwoordelijkheden vastleggen."
 seoOmschrijving: "Voor leidinggevenden: afspraken over tools, data en verantwoordelijkheden vastleggen."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 60
 kenmerken:
   - Online
   - Voor management

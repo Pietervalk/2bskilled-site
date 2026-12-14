@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { site } from '../../data/site';
+import { hoortBij } from '../../lib/groepen';
 
 export async function getStaticPaths() {
   const oplossingen = await getCollection('oplossingen');
@@ -10,7 +11,10 @@ export async function getStaticPaths() {
 }
 const { o } = Astro.props as { o: CollectionEntry<'oplossingen'> };
 const d = o.data;
-const trainingen = await getCollection('trainingen', (t) => t.data.actief && t.data.oplossing.id === o.id);
+// Eerst de trainingen met deze groep als hoofdgroep, daarna die er ook bij horen.
+const trainingen = (await getCollection('trainingen', (t) => t.data.actief && hoortBij(t, o.id))).sort(
+  (a, b) => Number(b.data.oplossing.id === o.id) - Number(a.data.oplossing.id === o.id),
+);
 const { Content } = await render(o);
 
 const schema: Record<string, unknown>[] = [

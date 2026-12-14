@@ -40,6 +40,9 @@ const trainingen = (await getCollection('trainingen', (t) => t.data.actief)).sor
     if (!b) return;
     const f = b.dataset.filter ?? '';
     bar.querySelectorAll('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
-    document.querySelectorAll<HTMLElement>('[data-products] [data-oplossing]').forEach((p) => (p.hidden = !!f && p.dataset.oplossing !== f));
+    // Een training kan bij meerdere groepen horen (hoofdgroep + "ook tonen bij").
+    document
+      .querySelectorAll<HTMLElement>('[data-products] [data-oplossingen]')
+      .forEach((p) => (p.hidden = !!f && !(p.dataset.oplossingen ?? '').split(' ').includes(f)));
   });
 </script>

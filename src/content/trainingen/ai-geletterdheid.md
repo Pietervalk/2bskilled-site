@@ -1,9 +1,10 @@
 ---
 titel: "AI-geletterdheid"
 oplossing: ai-op-de-werkvloer
+ookBij: [informatiebeveiliging]
 korteOmschrijving: "Basiskennis om AI verantwoord en slim te gebruiken in je eigen functie."
 seoOmschrijving: "Basiskennis om AI verantwoord en slim te gebruiken in je eigen functie."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 60
 kenmerken:
   - Online
   - Certificaat

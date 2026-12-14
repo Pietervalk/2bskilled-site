@@ -1,9 +1,10 @@
 ---
 titel: "VCA Basis e-learning"
-oplossing: certificering
+oplossing: rie-en-arbo
+ookBij: [certificering]
 korteOmschrijving: "Voorbereiding op het erkende VCA Basis-examen."
 seoOmschrijving: "Voorbereiding op het erkende VCA Basis-examen."
-# prijs: 0   # TODO: prijs excl. btw invullen, dan verschijnt 'In winkelwagen'
+prijs: 139.5
 kenmerken:
   - Online
   - Ook in het Pools

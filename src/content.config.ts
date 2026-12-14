@@ -14,7 +14,7 @@ const oplossingen = defineCollection({
     samenvatting: z.string(),
     seoTitel: z.string().optional(),
     seoOmschrijving: z.string().max(160),
-    icoon: z.enum(['ai', 'schild', 'certificaat', 'klembord', 'vinkje', 'slot', 'mensen', 'groei']),
+    icoon: z.enum(['ai', 'schild', 'certificaat', 'klembord', 'vinkje', 'slot', 'mensen', 'groei', 'kruis', 'map']),
     volgorde: z.number().default(99),
     signalen: z.array(z.string()).default([]),
     stappen: z.array(z.object({ titel: z.string(), tekst: z.string() })).default([]),
@@ -31,7 +31,9 @@ const trainingen = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/trainingen' }),
   schema: z.object({
     titel: z.string(),
-    oplossing: reference('oplossingen'),
+    oplossing: reference('oplossingen'), // hoofdgroep
+    // Extra groepen waar de training ook getoond wordt (oplossingspagina's en filter)
+    ookBij: z.array(reference('oplossingen')).default([]),
     korteOmschrijving: z.string(),
     seoOmschrijving: z.string().max(160),
     // Prijs per licentie excl. btw in euro's. Leeg = prijs op aanvraag (geen "in winkelwagen").

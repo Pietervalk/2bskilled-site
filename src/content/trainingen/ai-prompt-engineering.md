@@ -1,5 +1,5 @@
 ---
-titel: "AI Prompt Engineering â€“ Effectief leren prompten"
+titel: "AI Prompt Engineering – Effectief leren prompten"
 oplossing: ai-op-de-werkvloer
 korteOmschrijving: "Prompts schrijven die betere en betrouwbaardere resultaten geven."
 seoOmschrijving: "Prompts schrijven die betere en betrouwbaardere resultaten geven."

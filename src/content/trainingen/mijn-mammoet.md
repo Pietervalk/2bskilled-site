@@ -1,5 +1,5 @@
 ---
-titel: "Mijn Mammoet â€“ gedragsverandering veilig werken"
+titel: "Mijn Mammoet – gedragsverandering veilig werken"
 oplossing: veiligheidsgedrag
 korteOmschrijving: "Een methode om onveilig gedrag duurzaam te veranderen."
 seoOmschrijving: "Een methode om onveilig gedrag duurzaam te veranderen."

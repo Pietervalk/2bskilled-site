@@ -21,6 +21,8 @@ export const GET: APIRoute = async () => {
     '',
     `Kwaliteit: ${site.bedrijf} is ISO 9001-gecertificeerd. De leeromgeving draait op een ISO 27001-gecertificeerd platform.`,
     '',
+    `Volledige productinformatie (doelgroep, leerdoelen, onderwerpen, duur en veelgestelde vragen per training): ${site.url}/llms-full.txt`,
+    '',
     '## Over ons, maatwerk en veelgestelde vragen',
     '',
     ...paginas.map((p) => `- [${p.data.titel}](${site.url}/${p.id}): ${p.data.seoOmschrijving}`),

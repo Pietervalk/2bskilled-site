@@ -49,7 +49,7 @@ export const redirects = {
   '/product/vca-basis-met-instaptoets': s('/trainingen/vca-basis-met-instaptoets'),
   '/product/vca-vol-met-instaptoets': s('/trainingen/vca-vol-met-instaptoets'),
   '/product/vca-basis-in-het-pools': s('/trainingen/vca-basis-pools'),
-  '/product/vca-vol-in-het-pools': s('/trainingen/vca-vol-pools'),
+  '/product/vca-vol-in-het-pools': s('/trainingen/vca-vol'), // VCA VOL is niet in het Pools beschikbaar
   '/product/e-learning-interventies-hr-professionals-en-casemanagers': s('/trainingen/interventies-hr-en-casemanagers'),
   '/product/2b_conflicten_casem': s('/trainingen/conflicten-casemanagement'),
   '/product/skill-spark-abonnement-onbeperkt-le': s('/maatwerk-en-abonnementen#abonnement'),

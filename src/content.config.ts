@@ -44,6 +44,17 @@ const trainingen = defineCollection({
     // ID van de cursus in Flowsparks. Nodig om na betaling automatisch in te schrijven.
     flowsparksCourseId: z.string().optional(),
     actief: z.boolean().default(true),
+    // Productpagina (www.2bskilled.nl/trainingen/<bestandsnaam>). De vrije tekst onder de --- is de inleiding.
+    voorWie: z.string().optional(),
+    leerdoelen: z.array(z.string()).default([]), // "Na deze training kun je ..."
+    onderwerpen: z.array(z.string()).default([]), // "Wat komt aan bod"
+    werkwijze: z.string().optional(), // "Zo leer je"
+    duur: z.string().optional(), // bijv. "Circa 1,5 tot 2 uur"
+    toegang: z.string().optional(), // bijv. "3 maanden"
+    afronding: z.string().optional(), // certificaat, diploma of bewijs van deelname
+    faq: z.array(z.object({ vraag: z.string(), antwoord: z.string() })).default([]),
+    // Punten die nog nagekeken moeten worden. Alleen zichtbaar op de testomgeving.
+    controleren: z.array(z.string()).default([]),
   }),
 });
 
